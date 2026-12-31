@@ -32,10 +32,10 @@ GR = total_weight % 1000
 
 if GR <= 5000:
     vehicle = "ekectric_bicycle"
-elif:
-    if GR <= 20000:
+elif GR <= 20000:
+    
         vehicle = "mothorcycle"
-    else:
+if GR > 20000:
         vehicle = "van"
 #print("vehicle:", vehicle)
 
@@ -44,21 +44,55 @@ price_mid = mid_packs *35
 price_small = small_packs *14
 price_single = single_candy *4
 total_price = price_big +mid_packs +small_packs +single_candy
+originl_price = total_price
 
 if big_packs >=3:
-    total_price = total_price *0.90
+   price_after = total_price *0.90
+    
 if membership == "yes" and total_price > 200:
-    total_price = total_price -15
+     price_after2 = total_price -15
+   
+    
 
-exspress_ship = 50
+
+
 ship_cost = 25
+if delivery_express == "yes":
+     ship_cost = 50
+
+    
 if total_price >=300:
     ship_cost = 0    
-if vehicle == "van":
-    exspress_ship = 90
+if vehicle == "van" and delivery_express == "yes":
+     ship_cost = 90
+    
 
 if delivery_express == "yes" and single_candy >= 0:
     print("warrning single unit might melt")
+
+print("your order is complet \n packging: ")
+if big_packs > 0:
+    print("big packs:", big_packs )
+if mid_packs > 0:
+    print("medium packs:", mid_packs)
+if small_packs > 0:
+    print("small packs:", small_packs)
+if single_candy > 0:
+    print("single candy:", single_candy)
+#    
+print("total weight:", KG, "kg and", GR, "grams")
+#
+print("vehicle:", vehicle)
+#
+print("originl price:", originl_price)
+if big_packs >=3:
+     print("price after discount:", price_after)
+if membership == "yes":
+     print("price after membership:", price_after2)
+
+print("price for shiping:", ship_cost)
+final_price =  originl_price +price_after +price_after2 +ship_cost
+print("your final price is:", final_price)
 
 
     
